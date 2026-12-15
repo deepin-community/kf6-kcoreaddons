@@ -1,0 +1,25 @@
+Description: Expect minute precision for relative time with Qt 6.11 and newer
+Qt 6.11 changed QLocale::ShortFormat to omit seconds from the time in
+relative date strings. Use the same version conditional as upstream.
+Forwarded: not-needed
+Author: lichenggang <lichenggang@uniontech.com>
+Last-Update: 2026-12-15
+---
+diff --git a/autotests/kformattest.cpp b/autotests/kformattest.cpp
+index 01d6a39..0c21da3 100644
+--- a/autotests/kformattest.cpp
++++ b/autotests/kformattest.cpp
+@@ -366,8 +366,13 @@ void KFormatTest::formatRelativeDate()
+     }
+ 
+     QDateTime testDateTime = now.addSecs(-3600);
++#if QT_VERSION >= QT_VERSION_CHECK(6, 11, 0)
++    QCOMPARE(format.formatRelativeDateTime(testDateTime, QLocale::ShortFormat),
++             QStringLiteral("Today at %1").arg(testDateTime.toString(QStringLiteral("hh:mm"))));
++#else
+     QCOMPARE(format.formatRelativeDateTime(testDateTime, QLocale::ShortFormat),
+              QStringLiteral("Today at %1").arg(testDateTime.toString(QStringLiteral("hh:mm:ss"))));
++#endif
+ 
+     // 1 second ago
+     now = QDateTime::currentDateTime();

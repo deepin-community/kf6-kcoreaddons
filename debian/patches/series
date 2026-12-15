@@ -1,2 +1,3 @@
 hurd-avoid-kmemoryinfotest-failures.diff
 CVE-2026-41526.patch
+qt6.12-kformattest-short-time.patch
